@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Sơ Đồ Thi Đấu — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏆</div>
+        <div>
+          <h1>Tournament Bracket Studio <span class="badge" style="margin-left:6px;">ADMIN</span></h1>
+          <p class="subtitle">Chỉnh sửa sơ đồ &amp; đồng bộ trực tiếp sang trang chia sẻ</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="mode-switch" role="tablist" aria-label="Chế độ sơ đồ">
+          <button id="btn-mode-single" class="mode-btn active" data-mode="single" role="tab" aria-selected="true">
+            Loại trực tiếp
+          </button>
+          <button id="btn-mode-double" class="mode-btn" data-mode="double" role="tab" aria-selected="false">
+            Nhánh thắng thua
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <button id="btn-open-team-editor" class="btn btn-secondary" title="Mở form bảng nhập/sửa thông tin đội">
+          📋 Thông tin đội
+        </button>
+        <button id="btn-toggle-sidebar" class="btn btn-secondary" title="Ẩn/hiện bảng danh sách đội">
+          ☰ Bảng đội
+        </button>
+        <a href="index.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;"
+          title="Mở trang chia sẻ chỉ đọc">
+          👁 Trang chia sẻ
+        </a>
+        <button id="btn-copy-share-link" class="btn btn-accent" title="Sao chép đường dẫn chia sẻ kèm dữ liệu hiện tại">
+          🔗 Copy link chia sẻ
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary" title="Lưu dữ liệu giải đấu (.json)">
+          ⬇ Xuất JSON
+        </button>
+        <label class="btn btn-secondary file-label" title="Nạp dữ liệu giải đấu (.json)">
+          ⬆ Nhập JSON
+          <input type="file" id="input-import-json" accept=".json" hidden />
+        </label>
+        <button id="btn-print" class="btn btn-primary" title="In hoặc lưu PDF">
+          🖨 In / PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Panel: Team Table Input -->
+      <aside id="sidebar" class="sidebar">
+        <div class="panel-header">
+          <div>
+            <h2>Danh sách đội tham gia</h2>
+            <span id="team-count-badge" class="badge">8 đội</span>
+          </div>
+          <label class="auto-sync-toggle" title="Tự động vẽ lại sơ đồ khi sửa bảng">
+            <input type="checkbox" id="chk-auto-sync" checked />
+            <span>Tự động vẽ</span>
+          </label>
+        </div>
+
+        <div class="table-toolbar">
+          <button id="btn-add-team" class="btn btn-primary btn-sm">+ Thêm đội</button>
+          <button id="btn-shuffle" class="btn btn-secondary btn-sm" title="Xáo trộn thứ tự ngẫu nhiên">🔀 Trộn</button>
+          <button id="btn-sort-seed" class="btn btn-secondary btn-sm" title="Sắp xếp theo hạt giống">⇅ Hạt
+            giống</button>
+          <select id="select-preset" class="select-sm" title="Nạp nhanh số lượng đội mẫu">
+            <option value="">Mẫu nhanh...</option>
+            <option value="4">Mẫu 4 đội</option>
+            <option value="8">Mẫu 8 đội</option>
+            <option value="16">Mẫu 16 đội</option>
+          </select>
+        </div>
+
+        <div class="paste-box">
+          <details>
+            <summary>📋 Dán nhanh từ Excel (Đội hoặc Đội + Thành viên)</summary>
+            <textarea id="txt-bulk-paste" rows="5"
+              placeholder="Cách 1 (chỉ tên đội):&#10;Team Flash	FL&#10;GAM Esports	GAM&#10;&#10;Cách 2 (copy bảng Excel nhiều cột):&#10;Tên đội	Họ tên	MSSV	Lớp	Tên game	UID"></textarea>
+            <div class="paste-actions">
+              <button id="btn-apply-paste" class="btn btn-primary btn-sm">Áp dụng danh sách</button>
+              <button id="btn-clear-teams" class="btn btn-danger btn-sm">Xóa hết</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="table-wrap">
+          <table class="team-table" id="team-table">
+            <thead>
+              <tr>
+                <th style="width: 34px;">#</th>
+                <th>Tên đội</th>
+                <th style="width: 58px;">Mã</th>
+                <th style="width: 64px;">Hồ sơ</th>
+                <th style="width: 34px;"></th>
+              </tr>
+            </thead>
+            <tbody id="team-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-generate" class="btn btn-accent btn-full">
+            ⚡ Vẽ lại sơ đồ từ bảng
+          </button>
+          <p class="hint-text">
+            Mẹo: Trên từng ô của sơ đồ, bạn có thể nhấn vào danh sách thả xuống để chọn đội thuộc nhánh đó hoặc nhập tỷ
+            số để tự động đẩy đội thắng/thua.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Bracket Canvas -->
+      <section class="bracket-stage">
+        <div class="stage-toolbar">
+          <div class="stage-info">
+            <input type="text" id="input-tournament-name" class="tournament-title-input"
+              value="GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG" aria-label="Tên giải đấu" />
+            <span id="bracket-summary" class="summary-pill">8 đội • 3 vòng</span>
+          </div>
+          <div class="zoom-controls">
+            <button id="btn-reset-results" class="btn btn-secondary btn-sm"
+              title="Xóa kết quả đã chọn, giữ nguyên danh sách đội">↺ Đặt lại kết quả</button>
+            <div class="divider"></div>
+            <button id="btn-zoom-out" class="btn btn-secondary btn-sm" title="Thu nhỏ">−</button>
+            <span id="zoom-label" class="zoom-label">100%</span>
+            <button id="btn-zoom-in" class="btn btn-secondary btn-sm" title="Phóng to">+</button>
+            <button id="btn-zoom-reset" class="btn btn-secondary btn-sm" title="Khôi phục 100%">1:1</button>
+          </div>
+        </div>
+
+        <div id="bracket-viewport" class="bracket-viewport">
+          <div id="bracket-canvas" class="bracket-canvas">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Team Detail Modal -->
+  <div id="team-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-team-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">HỒ SƠ ĐỘI THI ĐẤU</span>
+          <h2 id="modal-team-title">Thông tin đội</h2>
+        </div>
+        <button id="btn-close-modal" class="btn-icon-del" title="Đóng (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-team-list" id="modal-team-nav" aria-label="Chuyển nhanh giữa các đội"></div>
+
+        <div class="modal-team-content">
+          <div class="team-selector-bar">
+            <div class="field-group" style="flex:1;">
+              <label for="modal-team-select">Chọn đội đã thêm để chỉnh sửa</label>
+              <select id="modal-team-select" class="table-input"></select>
+            </div>
+            <button id="btn-modal-new-team" class="btn btn-primary btn-sm" style="align-self:flex-end; height:32px;">+
+              Tạo đội mới</button>
+          </div>
+
+          <div class="team-meta-grid">
+            <div class="field-group">
+              <label for="modal-team-name">Tên đội</label>
+              <input type="text" id="modal-team-name" class="table-input" placeholder="Nhập tên đội..." />
+            </div>
+            <div class="field-group">
+              <label for="modal-team-tag">Mã viết tắt</label>
+              <input type="text" id="modal-team-tag" class="table-input tag-input" maxlength="5" placeholder="TAG" />
+            </div>
+          </div>
+
+          <div class="members-toolbar">
+            <div>
+              <h3>Bảng thông tin thành viên <span id="modal-member-count" class="badge">0 người</span></h3>
+              <p class="members-sub">Nhấn vào tiêu đề cột để đổi tên, bấm <strong>+ Cột</strong> để thêm cột mới hoặc
+                <strong>✕</strong> để xóa cột như Canva.
+              </p>
+            </div>
+            <div class="members-actions">
+              <button id="btn-toggle-member-paste" class="btn btn-secondary btn-sm">📋 Dán từ Excel</button>
+              <button id="btn-add-column" class="btn btn-secondary btn-sm">+ Thêm cột</button>
+              <button id="btn-add-member" class="btn btn-primary btn-sm">+ Thêm dòng</button>
+            </div>
+          </div>
+
+          <div id="member-paste-panel" class="member-paste-panel hidden">
+            <p class="paste-hint">
+              Copy các dòng từ Excel theo thứ tự các cột hiện có trên bảng (hoặc kèm dòng tiêu đề). Nếu Excel có nhiều
+              cột hơn, hệ thống sẽ tự động thêm cột mới.
+            </p>
+            <textarea id="txt-member-paste" rows="4"
+              placeholder="Đội trưởng	Nguyễn Văn A	21110001	21DTH1	SGP.LaiBang	123456789&#10;Thành viên	Trần Văn B	21110002	21DTH1	SGP.Fish	987654321"></textarea>
+            <div class="paste-actions">
+              <button id="btn-apply-member-paste" class="btn btn-primary btn-sm">Áp dụng bảng thành viên</button>
+              <button id="btn-cancel-member-paste" class="btn btn-secondary btn-sm">Đóng</button>
+            </div>
+          </div>
+
+          <div class="members-table-wrap">
+            <table class="members-table">
+              <thead id="modal-members-thead"></thead>
+              <tbody id="modal-members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="hint-text">Thông tin đội được tự động lưu vào trình duyệt và kèm theo khi Xuất JSON.</span>
+        <button id="btn-done-modal" class="btn btn-primary">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.js"></script>
+</body>
+
+</html>

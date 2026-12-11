@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Dữ Liệu Trận Đấu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎮</div>
+        <div>
+          <h1>Quản Lý Dữ Liệu Trận Đấu</h1>
+          <p class="subtitle" id="matches-tournament-subtitle">Kết nối dữ liệu nhánh thi đấu &amp; hồ sơ thành viên</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="matches-sync-pill" class="summary-pill">🟢 Đồng bộ nhánh thi đấu</span>
+        <button id="btn-open-champ-lib" class="btn btn-accent">
+          🖼 Kho tướng (<span id="champ-count-badge">0</span>)
+        </button>
+        <div class="divider"></div>
+        <a href="adminlinhxiaolin.html" class="btn btn-secondary" style="text-decoration:none;">
+          🏆 Quản lý nhánh
+        </a>
+        <a href="index.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;">
+          👁 Trang chia sẻ
+        </a>
+        <button id="btn-print-match" class="btn btn-primary">
+          🖨 In biên bản
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Match List from Bracket -->
+      <aside class="sidebar matches-sidebar">
+        <div class="panel-header">
+          <div>
+            <h2>Danh sách trận đấu</h2>
+            <span id="match-list-count" class="badge">0 trận</span>
+          </div>
+        </div>
+        <div class="match-filter-bar">
+          <input type="text" id="input-search-match" class="table-input" placeholder="🔍 Tìm mã trận hoặc tên đội..." />
+        </div>
+        <div id="match-list-container" class="match-list-container"></div>
+      </aside>
+
+      <!-- Right Stage: Selected Match Detail -->
+      <section class="bracket-stage matches-stage">
+        <div id="match-detail-empty" class="empty-state" style="margin: 32px;">
+          <h3>Chọn một trận đấu ở danh sách bên trái</h3>
+          <p>Dữ liệu đội và thành viên được tham chiếu tự động từ trang quản lý nhánh thi đấu.</p>
+        </div>
+
+        <div id="match-detail-content" class="match-detail-scroll hidden">
+          <!-- Match Header & Game Tabs -->
+          <div class="match-hero">
+            <div>
+              <div class="match-hero-meta">
+                <span id="detail-match-id" class="badge">W-1-0</span>
+                <span id="detail-match-label" class="summary-pill">Nhánh thắng • Vòng 1</span>
+              </div>
+              <h2 id="detail-match-title" class="match-hero-title">Đội 1 vs Đội 2</h2>
+            </div>
+
+            <div class="game-tabs-bar">
+              <div id="game-tabs-list" class="game-tabs-list"></div>
+              <button id="btn-add-game" class="btn btn-primary btn-sm">+ Thêm ván</button>
+              <button id="btn-delete-game" class="btn btn-danger btn-sm" title="Xóa ván hiện tại">✕ Xóa ván</button>
+            </div>
+          </div>
+
+          <!-- Referee & Timings Card -->
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <h3>⏱ Thông tin trọng tài &amp; Thời gian ván đấu</h3>
+            </div>
+            <div class="meta-form-grid">
+              <div class="field-group">
+                <label for="inp-referee">Họ tên trọng tài</label>
+                <input type="text" id="inp-referee" class="table-input" placeholder="Nhập họ tên trọng tài..." />
+              </div>
+
+              <div class="field-group">
+                <label for="inp-game-winner">Đội thắng ván này</label>
+                <select id="inp-game-winner" class="table-input">
+                  <option value="">-- Chưa xác định --</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="inp-start-time">Thời gian bắt đầu ván đấu</label>
+                <div class="time-input-row">
+                  <input type="datetime-local" id="inp-start-time" class="table-input" />
+                  <button type="button" class="btn btn-secondary btn-sm btn-now" data-target="inp-start-time"
+                    title="Điền thời gian hiện tại">🕒 Hiện tại</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inp-ingame-time">Thời gian vào ván</label>
+                <div class="time-input-row">
+                  <input type="datetime-local" id="inp-ingame-time" class="table-input" />
+                  <button type="button" class="btn btn-secondary btn-sm btn-now" data-target="inp-ingame-time"
+                    title="Điền thời gian hiện tại">🕒 Hiện tại</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inp-end-time">Thời gian kết thúc ván</label>
+                <div class="time-input-row">
+                  <input type="datetime-local" id="inp-end-time" class="table-input" />
+                  <button type="button" class="btn btn-secondary btn-sm btn-now" data-target="inp-end-time"
+                    title="Điền thời gian hiện tại">🕒 Hiện tại</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inp-game-note">Ghi chú ván đấu</label>
+                <input type="text" id="inp-game-note" class="table-input" placeholder="Ghi chú thêm (nếu có)..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Teams: Bans, Picks & Referenced Member Rosters -->
+          <div class="teams-versus-grid">
+            <div class="detail-card team-side-card" id="team-panel-0"></div>
+            <div class="detail-card team-side-card" id="team-panel-1"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Champion Library Modal (Import 1:1 Avatars & Search) -->
+  <div id="champ-lib-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="champ-lib-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">KHO TƯỚNG 1:1</span>
+          <h2 id="champ-lib-title">Quản lý ảnh Avatar Tướng</h2>
+        </div>
+        <button id="btn-close-champ-lib" class="btn-icon-del" title="Đóng">✕</button>
+      </div>
+
+      <div class="champ-lib-toolbar">
+        <div class="champ-search-wrap">
+          <input type="text" id="input-search-champ-lib" class="table-input" placeholder="🔍 Tìm kiếm tên tướng..." />
+        </div>
+        <div class="champ-lib-actions">
+          <label class="btn btn-primary btn-sm file-label">
+            📷 Import ảnh tướng (1:1)
+            <input type="file" id="input-import-champions" accept="image/*" multiple hidden />
+          </label>
+          <button id="btn-seed-champions" class="btn btn-secondary btn-sm"
+            title="Tạo nhanh bộ tướng mẫu để thử nghiệm">✨ Nạp tướng mẫu</button>
+          <button id="btn-clear-champions" class="btn btn-danger btn-sm">Xóa hết tướng</button>
+        </div>
+      </div>
+
+      <div class="champ-lib-body">
+        <p class="hint-text" style="margin: 0 0 12px;">
+          Chọn nhiều file ảnh cùng lúc; hệ thống tự động cắt vuông tỉ lệ <strong>1:1</strong> và lấy tên file làm tên
+          tướng (có thể sửa tên trực tiếp bên dưới).
+        </p>
+        <div id="champ-lib-grid" class="champ-grid"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="champ-lib-status" class="hint-text">0 tướng trong kho</span>
+        <button id="btn-done-champ-lib" class="btn btn-primary">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Champion Picker Modal (Select for Ban / Pick slot) -->
+  <div id="champ-picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="champ-picker-title">
+    <div class="modal-dialog" style="width: min(760px, 95vw);">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge" id="champ-picker-badge">CHỌN TƯỚNG</span>
+          <h2 id="champ-picker-title">Chọn tướng</h2>
+        </div>
+        <button id="btn-close-picker" class="btn-icon-del" title="Đóng">✕</button>
+      </div>
+
+      <div class="champ-lib-toolbar">
+        <div class="champ-search-wrap">
+          <input type="text" id="input-search-picker" class="table-input"
+            placeholder="🔍 Nhập tên tướng để tìm kiếm..." />
+        </div>
+        <div class="champ-lib-actions">
+          <button id="btn-picker-clear-slot" class="btn btn-danger btn-sm">✕ Xóa ô này</button>
+          <button id="btn-picker-open-lib" class="btn btn-secondary btn-sm">+ Import thêm tướng</button>
+        </div>
+      </div>
+
+      <div class="champ-lib-body">
+        <div id="champ-picker-grid" class="champ-grid picker-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/matches.js"></script>
+</body>
+
+</html>

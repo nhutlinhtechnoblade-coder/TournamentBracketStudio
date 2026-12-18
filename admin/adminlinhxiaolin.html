@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
-
 <body>
   <div class="app-shell">
     <!-- Top Header -->
@@ -38,8 +36,7 @@
         <button id="btn-open-team-editor" class="btn btn-secondary" title="Mở form bảng nhập/sửa thông tin đội">
           📋 Thông tin đội
         </button>
-        <a href="matches.html" class="btn btn-secondary" style="text-decoration:none;"
-          title="Quản lý dữ liệu trận đấu, Pick/Ban, trọng tài">
+        <a href="matches.html" class="btn btn-secondary" style="text-decoration:none;" title="Quản lý dữ liệu trận đấu, Pick/Ban, trọng tài">
           🎮 Quản lý trận đấu
         </a>
         <button id="btn-toggle-sidebar" class="btn btn-secondary" title="Ẩn/hiện bảng danh sách đội">
@@ -48,12 +45,20 @@
         <button id="btn-toggle-bracket" class="btn btn-secondary" title="Bật/tắt hiển thị sơ đồ trên trang chỉ đọc">
           👁 Đang hiện sơ đồ (Chia sẻ)
         </button>
-        <a href="../index.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;"
-          title="Mở trang chia sẻ chỉ đọc">
+        <a id="btn-open-share-page" href="../index.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;" title="Mở trang chia sẻ chỉ đọc">
           👁 Trang chia sẻ
         </a>
         <button id="btn-copy-share-link" class="btn btn-accent" title="Sao chép đường dẫn chia sẻ kèm dữ liệu hiện tại">
           🔗 Copy link chia sẻ
+        </button>
+        <button id="btn-cloud-save" class="btn btn-accent" title="Lưu dữ liệu trực tiếp lên Google Drive (Apps Script)">
+          ☁️ Lưu Cloud
+        </button>
+        <button id="btn-cloud-config" class="btn btn-secondary" title="Cấu hình đường dẫn Google Apps Script">
+          ⚙️ Cloud
+        </button>
+        <button id="btn-export-data-json" class="btn btn-secondary" title="Tải file data.json đặt cạnh index.html để push lên GitHub Pages">
+          💾 Tải data.json
         </button>
         <button id="btn-export-json" class="btn btn-secondary" title="Lưu dữ liệu giải đấu (.json)">
           ⬇ Xuất JSON
@@ -86,8 +91,7 @@
         <div class="table-toolbar">
           <button id="btn-add-team" class="btn btn-primary btn-sm">+ Thêm đội</button>
           <button id="btn-shuffle" class="btn btn-secondary btn-sm" title="Xáo trộn thứ tự ngẫu nhiên">🔀 Trộn</button>
-          <button id="btn-sort-seed" class="btn btn-secondary btn-sm" title="Sắp xếp theo hạt giống">⇅ Hạt
-            giống</button>
+          <button id="btn-sort-seed" class="btn btn-secondary btn-sm" title="Sắp xếp theo hạt giống">⇅ Hạt giống</button>
           <select id="select-preset" class="select-sm" title="Nạp nhanh số lượng đội mẫu">
             <option value="">Mẫu nhanh...</option>
             <option value="4">Mẫu 4 đội</option>
@@ -99,8 +103,7 @@
         <div class="paste-box">
           <details>
             <summary>📋 Dán nhanh từ Excel (Đội hoặc Đội + Thành viên)</summary>
-            <textarea id="txt-bulk-paste" rows="5"
-              placeholder="Cách 1 (chỉ tên đội):&#10;Team Flash	FL&#10;GAM Esports	GAM&#10;&#10;Cách 2 (copy bảng Excel nhiều cột):&#10;Tên đội	Họ tên	MSSV	Lớp	Tên game	UID"></textarea>
+            <textarea id="txt-bulk-paste" rows="5" placeholder="Cách 1 (chỉ tên đội):&#10;Team Flash	FL&#10;GAM Esports	GAM&#10;&#10;Cách 2 (copy bảng Excel nhiều cột):&#10;Tên đội	Họ tên	MSSV	Lớp	Tên game	UID"></textarea>
             <div class="paste-actions">
               <button id="btn-apply-paste" class="btn btn-primary btn-sm">Áp dụng danh sách</button>
               <button id="btn-clear-teams" class="btn btn-danger btn-sm">Xóa hết</button>
@@ -128,8 +131,7 @@
             ⚡ Vẽ lại sơ đồ từ bảng
           </button>
           <p class="hint-text">
-            Mẹo: Trên từng ô của sơ đồ, bạn có thể nhấn vào danh sách thả xuống để chọn đội thuộc nhánh đó hoặc nhập tỷ
-            số để tự động đẩy đội thắng/thua.
+            Mẹo: Trên từng ô của sơ đồ, bạn có thể nhấn vào danh sách thả xuống để chọn đội thuộc nhánh đó hoặc nhập tỷ số để tự động đẩy đội thắng/thua.
           </p>
         </div>
       </aside>
@@ -138,13 +140,11 @@
       <section id="bracket-stage" class="bracket-stage">
         <div class="stage-toolbar">
           <div class="stage-info">
-            <input type="text" id="input-tournament-name" class="tournament-title-input"
-              value="GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG" aria-label="Tên giải đấu" />
+            <input type="text" id="input-tournament-name" class="tournament-title-input" value="GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG" aria-label="Tên giải đấu" />
             <span id="bracket-summary" class="summary-pill">8 đội • 3 vòng</span>
           </div>
           <div class="zoom-controls">
-            <button id="btn-reset-results" class="btn btn-secondary btn-sm"
-              title="Xóa kết quả đã chọn, giữ nguyên danh sách đội">↺ Đặt lại kết quả</button>
+            <button id="btn-reset-results" class="btn btn-secondary btn-sm" title="Xóa kết quả đã chọn, giữ nguyên danh sách đội">↺ Đặt lại kết quả</button>
             <div class="divider"></div>
             <button id="btn-zoom-out" class="btn btn-secondary btn-sm" title="Thu nhỏ">−</button>
             <span id="zoom-label" class="zoom-label">100%</span>
@@ -182,8 +182,7 @@
               <label for="modal-team-select">Chọn đội đã thêm để chỉnh sửa</label>
               <select id="modal-team-select" class="table-input"></select>
             </div>
-            <button id="btn-modal-new-team" class="btn btn-primary btn-sm" style="align-self:flex-end; height:32px;">+
-              Tạo đội mới</button>
+            <button id="btn-modal-new-team" class="btn btn-primary btn-sm" style="align-self:flex-end; height:32px;">+ Tạo đội mới</button>
           </div>
 
           <div class="team-meta-grid">
@@ -200,9 +199,7 @@
           <div class="members-toolbar">
             <div>
               <h3>Bảng thông tin thành viên <span id="modal-member-count" class="badge">0 người</span></h3>
-              <p class="members-sub">Nhấn vào tiêu đề cột để đổi tên, bấm <strong>+ Cột</strong> để thêm cột mới hoặc
-                <strong>✕</strong> để xóa cột như Canva.
-              </p>
+              <p class="members-sub">Nhấn vào tiêu đề cột để đổi tên, bấm <strong>+ Cột</strong> để thêm cột mới hoặc <strong>✕</strong> để xóa cột như Canva.</p>
             </div>
             <div class="members-actions">
               <button id="btn-toggle-member-paste" class="btn btn-secondary btn-sm">📋 Dán từ Excel</button>
@@ -213,11 +210,9 @@
 
           <div id="member-paste-panel" class="member-paste-panel hidden">
             <p class="paste-hint">
-              Copy các dòng từ Excel theo thứ tự các cột hiện có trên bảng (hoặc kèm dòng tiêu đề). Nếu Excel có nhiều
-              cột hơn, hệ thống sẽ tự động thêm cột mới.
+              Copy các dòng từ Excel theo thứ tự các cột hiện có trên bảng (hoặc kèm dòng tiêu đề). Nếu Excel có nhiều cột hơn, hệ thống sẽ tự động thêm cột mới.
             </p>
-            <textarea id="txt-member-paste" rows="4"
-              placeholder="Đội trưởng	Nguyễn Văn A	21110001	21DTH1	SGP.LaiBang	123456789&#10;Thành viên	Trần Văn B	21110002	21DTH1	SGP.Fish	987654321"></textarea>
+            <textarea id="txt-member-paste" rows="4" placeholder="Đội trưởng	Nguyễn Văn A	21110001	21DTH1	SGP.LaiBang	123456789&#10;Thành viên	Trần Văn B	21110002	21DTH1	SGP.Fish	987654321"></textarea>
             <div class="paste-actions">
               <button id="btn-apply-member-paste" class="btn btn-primary btn-sm">Áp dụng bảng thành viên</button>
               <button id="btn-cancel-member-paste" class="btn btn-secondary btn-sm">Đóng</button>
@@ -240,7 +235,39 @@
     </div>
   </div>
 
+  <!-- Cloud Config Modal -->
+  <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
+    <div class="modal-dialog" style="width: min(560px, 95vw);">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">GOOGLE APPS SCRIPT</span>
+          <h2 id="cloud-modal-title">Cấu hình đồng bộ Cloud</h2>
+        </div>
+        <button id="btn-close-cloud-modal" class="btn-icon-del" title="Đóng">✕</button>
+      </div>
+      <div class="modal-team-content">
+        <div class="field-group">
+          <label for="inp-cloud-url">Đường dẫn Web App (Google Apps Script)</label>
+          <input type="url" id="inp-cloud-url" class="table-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <p class="hint-text" style="margin: 0;">
+          • Sau khi triển khai file <code>google-apps-script.gs</code> trên <strong>script.google.com</strong>, dán link Web App vào ô trên.<br />
+          • Để người khác mở <code>index.html</code> tự động đọc được dữ liệu, hãy dán link này vào file <code>config.js</code> rồi push lên GitHub.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+          <button id="btn-cloud-pull" class="btn btn-secondary btn-sm">⬇ Tải dữ liệu từ Cloud về máy</button>
+          <button id="btn-cloud-test-save" class="btn btn-primary btn-sm">☁️ Lưu &amp; Đẩy ngay lên Cloud</button>
+        </div>
+        <div id="cloud-status-msg" class="hint-text" style="min-height:18px;"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="hint-text">Tự động lưu đường dẫn trên trình duyệt này.</span>
+        <button id="btn-save-cloud-config" class="btn btn-primary">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
   <script src="../assets/js/app.js?v=2"></script>
 </body>
-
 </html>

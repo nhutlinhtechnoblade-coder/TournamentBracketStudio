@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'tournament_bracket_studio_v1';
+  const CLOUD_URL_KEY = 'tournament_cloud_url_v1';
 
   const DEFAULT_TEAMS = [
     {
@@ -56,6 +57,17 @@
     btnToggleBracket: document.getElementById('btn-toggle-bracket'),
     bracketStage: document.getElementById('bracket-stage'),
     btnExportJson: document.getElementById('btn-export-json'),
+    btnExportDataJson: document.getElementById('btn-export-data-json'),
+    btnCloudSave: document.getElementById('btn-cloud-save'),
+    btnCloudConfig: document.getElementById('btn-cloud-config'),
+    cloudModal: document.getElementById('cloud-modal'),
+    inpCloudUrl: document.getElementById('inp-cloud-url'),
+    btnCloseCloudModal: document.getElementById('btn-close-cloud-modal'),
+    btnSaveCloudConfig: document.getElementById('btn-save-cloud-config'),
+    btnCloudPull: document.getElementById('btn-cloud-pull'),
+    btnCloudTestSave: document.getElementById('btn-cloud-test-save'),
+    cloudStatusMsg: document.getElementById('cloud-status-msg'),
+    btnOpenSharePage: document.getElementById('btn-open-share-page'),
     btnCopyShareLink: document.getElementById('btn-copy-share-link'),
     inputImportJson: document.getElementById('input-import-json'),
     btnPrint: document.getElementById('btn-print'),
@@ -117,6 +129,23 @@
     };
   }
 
+  function buildSharePayload() {
+    return {
+      tournamentName: state.tournamentName,
+      mode: state.mode,
+      shareShowBracket: state.shareShowBracket,
+      columns: state.columns,
+      teams: state.teams,
+      matches: Array.from(state.matches.entries())
+    };
+  }
+
+  function getShareUrl() {
+    const encoded = encodeShareData(buildSharePayload());
+    const isInAdminDir = /\/admin\/[^/]*$/.test(window.location.pathname);
+    const base = new URL(isInAdminDir ? '../index.html' : 'index.html', window.location.href).href;
+    return `${base}#data=${encoded}`;
+  }
   function encodeShareData(obj) {
     const json = JSON.stringify(obj);
     const bytes = new TextEncoder().encode(json);
@@ -1549,11 +1578,15 @@
     window.print();
   });
 
+  if (els.btnOpenSharePage) {
+    els.btnOpenSharePage.addEventListener('click', () => {
+      els.btnOpenSharePage.href = getShareUrl();
+    });
+  }
+
   if (els.btnCopyShareLink) {
     els.btnCopyShareLink.addEventListener('click', async () => {
-      const encoded = encodeShareData(buildPayload());
-      const base = new URL('../index.html', window.location.href).href;
-      const shareUrl = `${base}#data=${encoded}`;
+      const shareUrl = getShareUrl();
       try {
         await navigator.clipboard.writeText(shareUrl);
         const orig = els.btnCopyShareLink.textContent;
@@ -1562,6 +1595,167 @@
       } catch (_) {
         window.prompt('Sao chép đường dẫn chia sẻ:', shareUrl);
       }
+    });
+  }
+
+  function getCloudUrl() {
+    return (localStorage.getItem(CLOUD_URL_KEY) || window.TOURNAMENT_CLOUD_URL || '').trim();
+  }
+
+  function applyImportedData(data) {
+    if (!data || !Array.isArray(data.teams)) return false;
+    if (Array.isArray(data.columns) && data.columns.length > 0) {
+      state.columns = data.columns;
+    }
+    state.teams = data.teams;
+    state.mode = data.mode === 'double' ? 'double' : 'single';
+    state.shareShowBracket = data.shareShowBracket !== false;
+    state.tournamentName = data.tournamentName || state.tournamentName;
+    updateToggleBracketBtn();
+    els.inputTournamentName.value = state.tournamentName;
+    els.btnModeSingle.classList.toggle('active', state.mode === 'single');
+    els.btnModeSingle.setAttribute('aria-selected', String(state.mode === 'single'));
+    els.btnModeDouble.classList.toggle('active', state.mode === 'double');
+    els.btnModeDouble.setAttribute('aria-selected', String(state.mode === 'double'));
+
+    if (Array.isArray(data.matches)) {
+      state.matches = new Map(data.matches);
+    }
+    if (data.matchDetails && typeof data.matchDetails === 'object') {
+      state.matchDetails = data.matchDetails;
+    }
+    renderTeamTable();
+    rebuildAndRenderBracket(true);
+    return true;
+  }
+
+  async function pushToCloud(silent = false) {
+    const url = getCloudUrl();
+    if (!url) {
+      if (!silent) openCloudModal();
+      return false;
+    }
+    const origText = els.btnCloudSave ? els.btnCloudSave.textContent : '';
+    if (els.btnCloudSave) {
+      els.btnCloudSave.disabled = true;
+      els.btnCloudSave.textContent = '⏳ Đang lưu...';
+    }
+    if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = 'Đang gửi dữ liệu lên Google Drive...';
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(buildPayload())
+      });
+      const json = await res.json();
+      if (!json || json.ok === false) {
+        throw new Error(json?.error || 'Lỗi không xác định từ Apps Script');
+      }
+      if (els.btnCloudSave) els.btnCloudSave.textContent = '✓ Đã lưu Cloud!';
+      if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = '✓ Đã lưu thành công lên Google Drive!';
+      setTimeout(() => {
+        if (els.btnCloudSave) els.btnCloudSave.textContent = origText || '☁️ Lưu Cloud';
+      }, 2200);
+      return true;
+    } catch (err) {
+      if (els.btnCloudSave) els.btnCloudSave.textContent = '⚠ Lỗi Cloud';
+      if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = `⚠ Lỗi: ${err.message}`;
+      if (!silent) alert(`Không thể lưu lên Cloud: ${err.message}`);
+      setTimeout(() => {
+        if (els.btnCloudSave) els.btnCloudSave.textContent = origText || '☁️ Lưu Cloud';
+      }, 2500);
+      return false;
+    } finally {
+      if (els.btnCloudSave) els.btnCloudSave.disabled = false;
+    }
+  }
+
+  async function pullFromCloud(silent = false) {
+    const url = getCloudUrl();
+    if (!url) {
+      if (!silent) openCloudModal();
+      return false;
+    }
+    if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = 'Đang tải dữ liệu từ Google Drive...';
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      const data = await res.json();
+      if (applyImportedData(data)) {
+        saveState();
+        if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = '✓ Đã tải dữ liệu mới nhất từ Cloud!';
+        return true;
+      }
+      if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = 'Cloud hiện chưa có dữ liệu giải đấu.';
+      return false;
+    } catch (err) {
+      if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = `⚠ Lỗi tải Cloud: ${err.message}`;
+      if (!silent) alert(`Không thể tải từ Cloud: ${err.message}`);
+      return false;
+    }
+  }
+
+  function openCloudModal() {
+    if (!els.cloudModal) return;
+    els.inpCloudUrl.value = getCloudUrl();
+    if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = '';
+    els.cloudModal.classList.remove('hidden');
+  }
+
+  function closeCloudModal() {
+    if (els.cloudModal) els.cloudModal.classList.add('hidden');
+  }
+
+  if (els.btnCloudSave) {
+    els.btnCloudSave.addEventListener('click', () => pushToCloud(false));
+  }
+  if (els.btnCloudConfig) {
+    els.btnCloudConfig.addEventListener('click', openCloudModal);
+  }
+  if (els.btnCloseCloudModal) {
+    els.btnCloseCloudModal.addEventListener('click', closeCloudModal);
+  }
+  if (els.cloudModal) {
+    els.cloudModal.addEventListener('click', e => {
+      if (e.target === els.cloudModal) closeCloudModal();
+    });
+  }
+  if (els.btnSaveCloudConfig) {
+    els.btnSaveCloudConfig.addEventListener('click', () => {
+      const val = (els.inpCloudUrl.value || '').trim();
+      if (val) {
+        localStorage.setItem(CLOUD_URL_KEY, val);
+      } else {
+        localStorage.removeItem(CLOUD_URL_KEY);
+      }
+      closeCloudModal();
+    });
+  }
+  if (els.btnCloudPull) {
+    els.btnCloudPull.addEventListener('click', () => {
+      const val = (els.inpCloudUrl.value || '').trim();
+      if (val) localStorage.setItem(CLOUD_URL_KEY, val);
+      pullFromCloud(false);
+    });
+  }
+  if (els.btnCloudTestSave) {
+    els.btnCloudTestSave.addEventListener('click', () => {
+      const val = (els.inpCloudUrl.value || '').trim();
+      if (val) localStorage.setItem(CLOUD_URL_KEY, val);
+      pushToCloud(false);
+    });
+  }
+
+  if (els.btnExportDataJson) {
+    els.btnExportDataJson.addEventListener('click', () => {
+      const payload = buildPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
     });
   }
 
@@ -1589,30 +1783,7 @@
     reader.onload = ev => {
       try {
         const data = JSON.parse(ev.target.result);
-        if (Array.isArray(data.teams)) {
-          if (Array.isArray(data.columns) && data.columns.length > 0) {
-            state.columns = data.columns;
-          }
-          state.teams = data.teams;
-          state.mode = data.mode === 'double' ? 'double' : 'single';
-          state.shareShowBracket = data.shareShowBracket !== false;
-          state.tournamentName = data.tournamentName || state.tournamentName;
-          updateToggleBracketBtn();
-          els.inputTournamentName.value = state.tournamentName;
-          els.btnModeSingle.classList.toggle('active', state.mode === 'single');
-          els.btnModeSingle.setAttribute('aria-selected', String(state.mode === 'single'));
-          els.btnModeDouble.classList.toggle('active', state.mode === 'double');
-          els.btnModeDouble.setAttribute('aria-selected', String(state.mode === 'double'));
-
-          if (Array.isArray(data.matches)) {
-            state.matches = new Map(data.matches);
-          }
-          if (data.matchDetails && typeof data.matchDetails === 'object') {
-            state.matchDetails = data.matchDetails;
-          }
-          renderTeamTable();
-          rebuildAndRenderBracket(true);
-        }
+        applyImportedData(data);
       } catch (err) {
         alert('Tệp JSON không hợp lệ.');
       }
@@ -1635,4 +1806,7 @@
   updateToggleBracketBtn();
   renderTeamTable();
   rebuildAndRenderBracket(restored);
+  if (!restored && getCloudUrl()) {
+    pullFromCloud(true);
+  }
 })();

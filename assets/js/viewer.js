@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'tournament_bracket_studio_v1';
+  const CLOUD_URL_KEY = 'tournament_cloud_url_v1';
   const DEFAULT_COLUMNS = [
     { id: 'role', label: 'Vai trò', type: 'role' },
     { id: 'name', label: 'Họ và tên', type: 'text' },
@@ -64,7 +65,8 @@
   }
 
   function decodeShareData(str) {
-    const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    let b64 = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
     const binary = atob(b64);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) {
@@ -104,6 +106,10 @@
     return true;
   }
 
+  function getCloudUrl() {
+    return (localStorage.getItem(CLOUD_URL_KEY) || window.TOURNAMENT_CLOUD_URL || '').trim();
+  }
+
   function loadInitialData() {
     const hash = window.location.hash || '';
     if (hash.startsWith('#data=')) {
@@ -114,24 +120,53 @@
           return;
         }
       } catch (_) {
-        // Fallback to localStorage
+        // Fallback to Cloud / localStorage
       }
     }
 
+    let hasLocal = false;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const data = JSON.parse(raw);
         if (applyData(data, false)) {
           els.syncStatusPill.textContent = '🟢 Đồng bộ trực tiếp';
-          return;
+          hasLocal = true;
         }
       }
     } catch (_) {
       // Ignore
     }
 
-    renderAll();
+    const cloudUrl = getCloudUrl();
+    if (cloudUrl) {
+      fetch(cloudUrl, { cache: 'no-store' })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && applyData(data, false)) {
+            els.syncStatusPill.textContent = '☁️ Đồng bộ từ Cloud';
+          } else if (!hasLocal) {
+            renderAll();
+          }
+        })
+        .catch(() => {
+          if (!hasLocal) renderAll();
+        });
+      return;
+    }
+
+    if (hasLocal) return;
+
+    fetch('assets/data/data.json', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data && applyData(data, false)) {
+          els.syncStatusPill.textContent = '📄 Dữ liệu công khai';
+        } else {
+          renderAll();
+        }
+      })
+      .catch(() => renderAll());
   }
 
   function buildSectionsFromMatches() {

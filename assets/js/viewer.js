@@ -14,6 +14,7 @@
   const state = {
     tournamentName: 'GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG',
     mode: 'single',
+    shareShowBracket: true,
     zoom: 1,
     columns: DEFAULT_COLUMNS.map(c => ({ ...c })),
     teams: [],
@@ -86,6 +87,7 @@
     if (!data || !Array.isArray(data.teams)) return false;
     state.tournamentName = data.tournamentName || 'GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG';
     state.mode = data.mode === 'double' ? 'double' : 'single';
+    state.shareShowBracket = data.shareShowBracket !== false;
     state.columns = Array.isArray(data.columns) && data.columns.length
       ? data.columns
       : DEFAULT_COLUMNS.map(c => ({ ...c }));
@@ -229,6 +231,17 @@
 
     const canvas = els.bracketCanvas;
     canvas.innerHTML = '';
+
+    if (!state.shareShowBracket) {
+      els.subtitle.textContent = 'Sơ đồ thi đấu đang được quản trị viên tạm ẩn';
+      canvas.innerHTML = `
+        <div class="empty-state">
+          <h3>🔒 Sơ đồ thi đấu đang được tạm ẩn</h3>
+          <p>Quản trị viên hiện đang ẩn nhánh thi đấu trên trang chia sẻ. Bạn vẫn có thể xem <strong>Danh sách đội thi đấu</strong> ở góc trên.</p>
+        </div>
+      `;
+      return;
+    }
 
     if (state.teams.length < 2 || state.sections.length === 0) {
       canvas.innerHTML = `
@@ -528,16 +541,27 @@
   if (typeof BroadcastChannel !== 'undefined') {
     const ch = new BroadcastChannel('tournament_bracket_sync');
     ch.addEventListener('message', ev => {
-      if (!state.isFromHash && ev.data) {
-        applyData(ev.data, false);
+      if (ev.data) {
+        if (!state.isFromHash) {
+          applyData(ev.data, false);
+        } else if (typeof ev.data.shareShowBracket === 'boolean') {
+          state.shareShowBracket = ev.data.shareShowBracket;
+          renderAll();
+        }
       }
     });
   }
 
   window.addEventListener('storage', e => {
-    if (e.key === STORAGE_KEY && e.newValue && !state.isFromHash) {
+    if (e.key === STORAGE_KEY && e.newValue) {
       try {
-        applyData(JSON.parse(e.newValue), false);
+        const parsed = JSON.parse(e.newValue);
+        if (!state.isFromHash) {
+          applyData(parsed, false);
+        } else if (typeof parsed.shareShowBracket === 'boolean') {
+          state.shareShowBracket = parsed.shareShowBracket;
+          renderAll();
+        }
       } catch (_) {}
     }
   });

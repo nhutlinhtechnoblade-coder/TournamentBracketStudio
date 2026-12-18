@@ -236,6 +236,12 @@ html, body {
   border-right: none;
 }
 
+.workspace:has(.bracket-stage.hidden) .sidebar:not(.collapsed) {
+  flex: 1;
+  width: auto;
+  border-right: none;
+}
+
 .panel-header {
   display: flex;
   align-items: center;

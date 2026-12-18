@@ -45,6 +45,9 @@
         <button id="btn-toggle-sidebar" class="btn btn-secondary" title="Ẩn/hiện bảng danh sách đội">
           ☰ Bảng đội
         </button>
+        <button id="btn-toggle-bracket" class="btn btn-secondary" title="Bật/tắt hiển thị sơ đồ trên trang chỉ đọc">
+          👁 Đang hiện sơ đồ (Chia sẻ)
+        </button>
         <a href="index.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;"
           title="Mở trang chia sẻ chỉ đọc">
           👁 Trang chia sẻ
@@ -132,7 +135,7 @@
       </aside>
 
       <!-- Right Panel: Bracket Canvas -->
-      <section class="bracket-stage">
+      <section id="bracket-stage" class="bracket-stage">
         <div class="stage-toolbar">
           <div class="stage-info">
             <input type="text" id="input-tournament-name" class="tournament-title-input"
@@ -237,7 +240,7 @@
     </div>
   </div>
 
-  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/app.js?v=2"></script>
 </body>
 
 </html>

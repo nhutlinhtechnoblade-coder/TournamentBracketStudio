@@ -38,6 +38,7 @@
     tournamentName: 'GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG',
     mode: 'single', // 'single' | 'double'
     autoSync: true,
+    shareShowBracket: true,
     zoom: 1,
     activeModalTeamId: null,
     columns: DEFAULT_COLUMNS.map(c => ({ ...c })),
@@ -52,6 +53,8 @@
     btnModeSingle: document.getElementById('btn-mode-single'),
     btnModeDouble: document.getElementById('btn-mode-double'),
     btnToggleSidebar: document.getElementById('btn-toggle-sidebar'),
+    btnToggleBracket: document.getElementById('btn-toggle-bracket'),
+    bracketStage: document.getElementById('bracket-stage'),
     btnExportJson: document.getElementById('btn-export-json'),
     btnCopyShareLink: document.getElementById('btn-copy-share-link'),
     inputImportJson: document.getElementById('input-import-json'),
@@ -106,6 +109,7 @@
     return {
       tournamentName: state.tournamentName,
       mode: state.mode,
+      shareShowBracket: state.shareShowBracket,
       columns: state.columns,
       teams: state.teams,
       matches: Array.from(state.matches.entries()),
@@ -141,6 +145,7 @@
       if (!Array.isArray(data.teams)) return false;
       state.tournamentName = data.tournamentName || state.tournamentName;
       state.mode = data.mode === 'double' ? 'double' : 'single';
+      state.shareShowBracket = data.shareShowBracket !== false;
       if (Array.isArray(data.columns) && data.columns.length > 0) {
         state.columns = data.columns.map(c => ({
           id: c.id || uid(),
@@ -1363,6 +1368,27 @@
     setTimeout(drawAllConnectors, 220);
   });
 
+  function updateToggleBracketBtn() {
+    if (!els.btnToggleBracket) return;
+    if (state.shareShowBracket) {
+      els.btnToggleBracket.textContent = '👁 Đang hiện sơ đồ (Chia sẻ)';
+      els.btnToggleBracket.classList.remove('btn-danger');
+      els.btnToggleBracket.classList.add('btn-secondary');
+    } else {
+      els.btnToggleBracket.textContent = '🙈 Đang ẩn sơ đồ (Chia sẻ)';
+      els.btnToggleBracket.classList.remove('btn-secondary');
+      els.btnToggleBracket.classList.add('btn-danger');
+    }
+  }
+
+  if (els.btnToggleBracket) {
+    els.btnToggleBracket.addEventListener('click', () => {
+      state.shareShowBracket = !state.shareShowBracket;
+      updateToggleBracketBtn();
+      saveState();
+    });
+  }
+
   els.chkAutoSync.addEventListener('change', e => {
     state.autoSync = e.target.checked;
   });
@@ -1569,7 +1595,9 @@
           }
           state.teams = data.teams;
           state.mode = data.mode === 'double' ? 'double' : 'single';
+          state.shareShowBracket = data.shareShowBracket !== false;
           state.tournamentName = data.tournamentName || state.tournamentName;
+          updateToggleBracketBtn();
           els.inputTournamentName.value = state.tournamentName;
           els.btnModeSingle.classList.toggle('active', state.mode === 'single');
           els.btnModeSingle.setAttribute('aria-selected', String(state.mode === 'single'));
@@ -1604,6 +1632,7 @@
   els.btnModeSingle.setAttribute('aria-selected', String(state.mode === 'single'));
   els.btnModeDouble.classList.toggle('active', state.mode === 'double');
   els.btnModeDouble.setAttribute('aria-selected', String(state.mode === 'double'));
+  updateToggleBracketBtn();
   renderTeamTable();
   rebuildAndRenderBracket(restored);
 })();

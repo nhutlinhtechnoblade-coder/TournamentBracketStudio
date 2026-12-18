@@ -2,111 +2,109 @@
 <html lang="vi">
 
 <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Sơ Đồ Thi Đấu — Trang Chia Sẻ</title>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet" />
-      <link rel="stylesheet" href="./assets/css/styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ Đồ Thi Đấu — Trang Chia Sẻ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
 </head>
 
 <body>
-      <div class="app-shell">
-            <!-- Top Header (Read-only Spectator View) -->
-            <header class="topbar">
-                  <div class="brand">
-                        <div class="brand-icon" aria-hidden="true">🏆</div>
-                        <div>
-                              <h1 id="viewer-tournament-name">GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG</h1>
-                              <p class="subtitle" id="viewer-subtitle">Sơ đồ thi đấu &amp; thông tin các đội tham gia
-                              </p>
-                        </div>
-                  </div>
-
-                  <div class="topbar-controls">
-                        <span id="sync-status-pill" class="summary-pill">🟢 Đồng bộ trực tiếp</span>
-                        <span id="viewer-summary-pill" class="summary-pill">0 đội</span>
-                        <button id="btn-view-teams" class="btn btn-primary">
-                              👥 Danh sách đội thi đấu
-                        </button>
-                        <div class="divider"></div>
-                        <button id="btn-zoom-out" class="btn btn-secondary btn-sm" title="Thu nhỏ">−</button>
-                        <span id="zoom-label" class="zoom-label">100%</span>
-                        <button id="btn-zoom-in" class="btn btn-secondary btn-sm" title="Phóng to">+</button>
-                        <button id="btn-zoom-reset" class="btn btn-secondary btn-sm" title="Khôi phục 100%">1:1</button>
-                        <button id="btn-print" class="btn btn-secondary" title="In hoặc lưu PDF">
-                              🖨 In / PDF
-                        </button>
-                  </div>
-            </header>
-
-            <!-- Main Bracket Canvas (Full Width Read-Only) -->
-            <main class="workspace">
-                  <section class="bracket-stage">
-                        <div id="bracket-viewport" class="bracket-viewport">
-                              <div id="bracket-canvas" class="bracket-canvas"></div>
-                        </div>
-                  </section>
-            </main>
+  <div class="app-shell">
+    <!-- Top Header (Read-only Spectator View) -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏆</div>
+        <div>
+          <h1 id="viewer-tournament-name">GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG</h1>
+          <p class="subtitle" id="viewer-subtitle">Sơ đồ thi đấu &amp; thông tin các đội tham gia</p>
+        </div>
       </div>
 
-      <!-- Read-Only Team Roster Modal -->
-      <div id="viewer-team-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
-            aria-labelledby="viewer-modal-title">
-            <div class="modal-dialog">
-                  <div class="modal-header">
-                        <div class="modal-title-group">
-                              <span class="modal-badge">THÔNG TIN ĐỘI THI ĐẤU</span>
-                              <h2 id="viewer-modal-title">Danh sách đội</h2>
-                        </div>
-                        <button id="btn-close-viewer-modal" class="btn-icon-del" title="Đóng (Esc)">✕</button>
-                  </div>
+      <div class="topbar-controls">
+        <span id="sync-status-pill" class="summary-pill">🟢 Đồng bộ trực tiếp</span>
+        <span id="viewer-summary-pill" class="summary-pill">0 đội</span>
+        <button id="btn-view-teams" class="btn btn-primary">
+          👥 Danh sách đội thi đấu
+        </button>
+        <div class="divider"></div>
+        <button id="btn-zoom-out" class="btn btn-secondary btn-sm" title="Thu nhỏ">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button id="btn-zoom-in" class="btn btn-secondary btn-sm" title="Phóng to">+</button>
+        <button id="btn-zoom-reset" class="btn btn-secondary btn-sm" title="Khôi phục 100%">1:1</button>
+        <button id="btn-print" class="btn btn-secondary" title="In hoặc lưu PDF">
+          🖨 In / PDF
+        </button>
+      </div>
+    </header>
 
-                  <div class="modal-body">
-                        <div class="modal-team-list" id="viewer-team-nav" aria-label="Danh sách đội"></div>
+    <!-- Main Bracket Canvas (Full Width Read-Only) -->
+    <main class="workspace">
+      <section class="bracket-stage">
+        <div id="bracket-viewport" class="bracket-viewport">
+          <div id="bracket-canvas" class="bracket-canvas"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
-                        <div class="modal-team-content">
-                              <div class="team-selector-bar">
-                                    <div class="field-group" style="flex:1;">
-                                          <label for="viewer-team-select">Chọn đội để xem thông tin</label>
-                                          <select id="viewer-team-select" class="table-input"></select>
-                                    </div>
-                              </div>
+  <!-- Read-Only Team Roster Modal -->
+  <div id="viewer-team-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="viewer-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">THÔNG TIN ĐỘI THI ĐẤU</span>
+          <h2 id="viewer-modal-title">Danh sách đội</h2>
+        </div>
+        <button id="btn-close-viewer-modal" class="btn-icon-del" title="Đóng (Esc)">✕</button>
+      </div>
 
-                              <div class="viewer-team-banner">
-                                    <div>
-                                          <div class="viewer-banner-label">Tên đội</div>
-                                          <div id="viewer-team-name" class="viewer-banner-val">—</div>
-                                    </div>
-                                    <div>
-                                          <div class="viewer-banner-label">Mã viết tắt</div>
-                                          <div id="viewer-team-tag" class="viewer-banner-val">—</div>
-                                    </div>
-                                    <div>
-                                          <div class="viewer-banner-label">Số thành viên</div>
-                                          <div id="viewer-member-count" class="viewer-banner-val">0</div>
-                                    </div>
-                              </div>
+      <div class="modal-body">
+        <div class="modal-team-list" id="viewer-team-nav" aria-label="Danh sách đội"></div>
 
-                              <div class="members-table-wrap">
-                                    <table class="members-table">
-                                          <thead id="viewer-members-thead"></thead>
-                                          <tbody id="viewer-members-tbody"></tbody>
-                                    </table>
-                              </div>
-                        </div>
-                  </div>
-
-                  <div class="modal-footer">
-                        <span class="hint-text">Chế độ chỉ xem — Dữ liệu tự động đồng bộ từ trang quản trị.</span>
-                        <button id="btn-done-viewer-modal" class="btn btn-primary">Đóng</button>
-                  </div>
+        <div class="modal-team-content">
+          <div class="team-selector-bar">
+            <div class="field-group" style="flex:1;">
+              <label for="viewer-team-select">Chọn đội để xem thông tin</label>
+              <select id="viewer-team-select" class="table-input"></select>
             </div>
+          </div>
+
+          <div class="viewer-team-banner">
+            <div>
+              <div class="viewer-banner-label">Tên đội</div>
+              <div id="viewer-team-name" class="viewer-banner-val">—</div>
+            </div>
+            <div>
+              <div class="viewer-banner-label">Mã viết tắt</div>
+              <div id="viewer-team-tag" class="viewer-banner-val">—</div>
+            </div>
+            <div>
+              <div class="viewer-banner-label">Số thành viên</div>
+              <div id="viewer-member-count" class="viewer-banner-val">0</div>
+            </div>
+          </div>
+
+          <div class="members-table-wrap">
+            <table class="members-table">
+              <thead id="viewer-members-thead"></thead>
+              <tbody id="viewer-members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
-      <script src="../assets/js/viewer.js"></script>
+      <div class="modal-footer">
+        <span class="hint-text">Chế độ chỉ xem — Dữ liệu tự động đồng bộ từ trang quản trị.</span>
+        <button id="btn-done-viewer-modal" class="btn btn-primary">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/viewer.js?v=2"></script>
 </body>
 
 </html>

@@ -156,11 +156,23 @@
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
+  let isHydrating = false;
+  let cloudSaveTimer = null;
+
+  function scheduleAutoCloudSave() {
+    if (isHydrating || !getCloudUrl()) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      pushToCloud(true);
+    }, 1500);
+  }
+
   function saveState() {
     try {
       const payload = buildPayload();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       if (syncChannel) syncChannel.postMessage(payload);
+      scheduleAutoCloudSave();
     } catch (_) {
       // Ignore storage quota errors
     }
@@ -404,7 +416,7 @@
             ? (state.mode === 'double' ? 'Chung kết Nhánh thắng' : 'Chung kết')
             : `Nhánh thắng • Vòng ${r} #${m + 1}`,
           sources,
-          slots: prev && r > 1 ? [...prev.slots] : initialSlots,
+          slots: prev ? [...prev.slots] : initialSlots,
           scores: prev ? [...prev.scores] : ['', ''],
           winnerSlot: prev ? prev.winnerSlot : null,
           nextWinTarget: null,
@@ -1679,7 +1691,8 @@
     }
     if (els.cloudStatusMsg) els.cloudStatusMsg.textContent = 'Đang tải dữ liệu từ Google Drive...';
     try {
-      const res = await fetch(url, { cache: 'no-store' });
+      const bustUrl = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const res = await fetch(bustUrl);
       const data = await res.json();
       if (applyImportedData(data)) {
         saveState();
@@ -1797,6 +1810,7 @@
   });
 
   // Init
+  isHydrating = true;
   const restored = loadState();
   els.inputTournamentName.value = state.tournamentName;
   els.btnModeSingle.classList.toggle('active', state.mode === 'single');
@@ -1806,6 +1820,7 @@
   updateToggleBracketBtn();
   renderTeamTable();
   rebuildAndRenderBracket(restored);
+  isHydrating = false;
   if (!restored && getCloudUrl()) {
     pullFromCloud(true);
   }

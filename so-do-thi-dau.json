@@ -1,0 +1,1819 @@
+{
+  "tournamentName": "GIẢI ĐẤU VÔ ĐỊCH MỞ RỘNG",
+  "mode": "double",
+  "columns": [
+    {
+      "id": "role",
+      "label": "Vai trò",
+      "type": "role"
+    },
+    {
+      "id": "name",
+      "label": "MSSV",
+      "type": "text"
+    },
+    {
+      "id": "mssv",
+      "label": "HỌ VÀ TỂN",
+      "type": "text"
+    },
+    {
+      "id": "ign",
+      "label": "Tên trong game",
+      "type": "text"
+    },
+    {
+      "id": "uid",
+      "label": "UID",
+      "type": "text"
+    },
+    {
+      "id": "col_t_yrsz4lv",
+      "label": "Lớp",
+      "type": "text"
+    }
+  ],
+  "teams": [
+    {
+      "id": "t_0oc7hek",
+      "name": "F6",
+      "tag": "F6",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C16079",
+          "mssv": "Lê Minh Toàn",
+          "ign": "QuýÔngBấtBại",
+          "uid": "5199928314102897",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16048",
+          "mssv": "Trần Văn Đạt",
+          "ign": "vDat",
+          "uid": "3780669054714993",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16061",
+          "mssv": "Nguyễn Đăng Khôi",
+          "ign": "ĐểTaoCụcMáu",
+          "uid": "1101578581116017",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16072",
+          "mssv": "Tô Phước Tài",
+          "ign": "PhướcTài…",
+          "uid": "1679256111613041",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16063",
+          "mssv": "Trần Lâm Anh Kiệt",
+          "ign": "TrLamAnhKiet",
+          "uid": "6729261813924977",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16049",
+          "mssv": "Phan Ngọc Hào",
+          "ign": "βεʂτ︵g",
+          "uid": "4545748289258609",
+          "col_t_yrsz4lv": "KTXD B K51"
+        }
+      ]
+    },
+    {
+      "id": "t_w9jsupb",
+      "name": "THUD A 51",
+      "tag": "TA5",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C13037",
+          "mssv": "Nguyễn Ngọc Như Ý",
+          "ign": "biukisshnhan",
+          "uid": "6926715754710129",
+          "col_t_yrsz4lv": "THUD A K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13015",
+          "mssv": "Nguyễn Tự Nhiên",
+          "ign": "tw•инιêиnè",
+          "uid": "2928941405111409",
+          "col_t_yrsz4lv": "THUD A K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13077",
+          "mssv": "Nguyễn Minh Nhã",
+          "ign": "k36-nợ-67tỷ",
+          "uid": "3916300229608561",
+          "col_t_yrsz4lv": "THUD A K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13003",
+          "mssv": "Nguyễn Đức Chiến",
+          "ign": "Harumeoo",
+          "uid": "12197748258702449",
+          "col_t_yrsz4lv": "THUD A K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13020",
+          "mssv": "Nguyễn Cao Phúc",
+          "ign": "AnhLạcQuan",
+          "uid": "6326575478146161",
+          "col_t_yrsz4lv": "THUD A K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13019",
+          "mssv": "Tăng Thanh Phú",
+          "ign": "tthphu",
+          "uid": "6289347171386481",
+          "col_t_yrsz4lv": "THUD A K51"
+        }
+      ]
+    },
+    {
+      "id": "t_qeu8ba1",
+      "name": "LARUE SMOOTH",
+      "tag": "LS",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "24c16009",
+          "mssv": "Hồ Chí Khang",
+          "ign": "⁀ᶦᵈᵒᶫHCK^^",
+          "uid": "5910557362553969",
+          "col_t_yrsz4lv": "KTXD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24c16013",
+          "mssv": "Phạm Tấn Tài",
+          "ign": "TẤN TÀI",
+          "uid": "5534556933653617",
+          "col_t_yrsz4lv": "KTXD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24c16020",
+          "mssv": "Ngô Quang Thoại",
+          "ign": "AnhKhoaa¿",
+          "uid": "2159985090167921",
+          "col_t_yrsz4lv": "KTXD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24c16027",
+          "mssv": "Võ Minh Phát",
+          "ign": "•MinhPhat...?",
+          "uid": "5217449163424881",
+          "col_t_yrsz4lv": "KTXD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24c16024",
+          "mssv": "Ngô Thành Đạt",
+          "ign": "ĐịtMẹBiLát",
+          "uid": "2542562443225215",
+          "col_t_yrsz4lv": "KTXD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24c16018",
+          "mssv": "Nguyễn Hoài Thanh",
+          "ign": "Chơiđágặpmá",
+          "uid": "5265463408133233",
+          "col_t_yrsz4lv": "KTXD K49"
+        }
+      ]
+    },
+    {
+      "id": "t_a3kr7dh",
+      "name": "6 Cô Bot Pro Max",
+      "tag": "6CB",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "24C27003",
+          "mssv": "Trần Bá Đại",
+          "ign": "ᴘʜ.ᴛʜảᴏ",
+          "uid": "1228131872867441",
+          "col_t_yrsz4lv": "HTTT K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C27005",
+          "mssv": "Trần Quốc Đạt",
+          "ign": "!!Đạt!!",
+          "uid": "6379518533370993",
+          "col_t_yrsz4lv": "HTTT K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C27008",
+          "mssv": "Đặng Tuấn Kiệt",
+          "ign": "ĐTKIET",
+          "uid": "4475206068667505",
+          "col_t_yrsz4lv": "HTTT K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C27017",
+          "mssv": "Nguyễn Duy Tân",
+          "ign": "ʚ°∂ιутєи°ɞ",
+          "uid": "4562707840042097",
+          "col_t_yrsz4lv": "HTTT K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C27022",
+          "mssv": "Nguyễn Thị Mỹ Hoa",
+          "ign": "❝ᴍᴇᴇᴘᴏᴏɴɢ❞",
+          "uid": "1535114391913585",
+          "col_t_yrsz4lv": "HTTT K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C27025",
+          "mssv": "Trần Thị Ngọc Trân",
+          "ign": "*Ngocctrann*",
+          "uid": "5153220678976625",
+          "col_t_yrsz4lv": "HTTT K49"
+        }
+      ]
+    },
+    {
+      "id": "t_amrnj9g",
+      "name": "Fan Mờ U",
+      "tag": "FMU",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C13029",
+          "mssv": "Lâm Gia Quí",
+          "ign": "q&h.2701",
+          "uid": "471802090685553",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13011",
+          "mssv": "Bùi Gia Huy",
+          "ign": "BuiiGiaHuy",
+          "uid": "1950560068895857",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13043",
+          "mssv": "Trần Minh Tỷ",
+          "ign": "gánh4conchó",
+          "uid": "5582394682049649",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C13038",
+          "mssv": "Lê Quang Tuấn",
+          "ign": "qwanq.tuan¹²⁰⁵",
+          "uid": "3289366403548273",
+          "col_t_yrsz4lv": "THUD K49"
+        },
+        {
+          "role": "Thành viên",
+          "name": "24C13031",
+          "mssv": "Nguyễn Thành Thiên Phúc",
+          "ign": "•Reload....99%•",
+          "uid": "3606818106705009",
+          "col_t_yrsz4lv": "THUD K50"
+        }
+      ]
+    },
+    {
+      "id": "t_bq4ytaj",
+      "name": "Skibidi",
+      "tag": "SKI",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C16060",
+          "mssv": "Trương Thành Đạt",
+          "ign": "長安成功了",
+          "uid": "5188975275082865",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16049",
+          "mssv": "Nguyễn Chí Tâm",
+          "ign": "83☆Tâm_Cool",
+          "uid": "6051216467756145",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16017",
+          "mssv": "Trần Tuấn Kiệt",
+          "ign": "rô_",
+          "uid": "5154030615856241",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16022",
+          "mssv": "Trần Khải Minh",
+          "ign": "༒KнảɪMɪɴн",
+          "uid": "9802733297402993",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16020",
+          "mssv": "Trương Phước Lộc",
+          "ign": "PhướcLộc♪",
+          "uid": "661324367725681",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16024",
+          "mssv": "Thân Hùng Đại Nghĩa",
+          "ign": "yl.Dnghia'",
+          "uid": "14517875230704753",
+          "col_t_yrsz4lv": "KTXD K50"
+        }
+      ]
+    },
+    {
+      "id": "t_aaqvkds",
+      "name": "Mai cồ chét sơn",
+      "tag": "MCC",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C16026",
+          "mssv": "Phạm Võ Phước Nguyên",
+          "ign": "𝓡𝓪𝓲",
+          "uid": "1565614699512945",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16032",
+          "mssv": "Nguyễn Thanh Sang",
+          "ign": "ThanhSang",
+          "uid": "106048715555953",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16048",
+          "mssv": "Lê Hoàng Nam",
+          "ign": "_nomercy",
+          "uid": "11720753016013937",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16019",
+          "mssv": "Nguyễn Phước Lộc",
+          "ign": "°XuyếnChi°",
+          "uid": "2347020715361393",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16027",
+          "mssv": "Ngô Quốc Nhật",
+          "ign": "ʚTràMãngCầuɞ",
+          "uid": "1277706331554929",
+          "col_t_yrsz4lv": "KTXD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C16035",
+          "mssv": "Đặng Hữu Thắng",
+          "ign": "❁H.Nhânᴱⁿᶻᵒ",
+          "uid": "615921194697841",
+          "col_t_yrsz4lv": "KTXD K50"
+        }
+      ]
+    },
+    {
+      "id": "t_sk0d3ow",
+      "name": "The Titans Never Kneel",
+      "tag": "TTN",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C13036",
+          "mssv": "Phạm Nhật Thông",
+          "ign": "CôngChúaRauMá",
+          "uid": "6118168632558705",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13032",
+          "mssv": "Nguyễn Lê Nhất Thái",
+          "ign": "Aiubngoc!",
+          "uid": "5858610806850673",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13021",
+          "mssv": "Lê Anh Kiệt",
+          "ign": "Gáiđẹpskibidi",
+          "uid": "6035650499642481",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13056",
+          "mssv": "Nguyễn Minh Nhựt",
+          "ign": "ɪ'ᴍ•Ocean",
+          "uid": "3936456645346417",
+          "col_t_yrsz4lv": "THUD K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C13004",
+          "mssv": "Trần Chí Công",
+          "ign": "CôThưKýNhỏo",
+          "uid": "4203071706301553",
+          "col_t_yrsz4lv": "THUD K50"
+        }
+      ]
+    },
+    {
+      "id": "t_a5g2949",
+      "name": "HTTTK50_MÃI_ĐỈNH",
+      "tag": "HTT",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C27018",
+          "mssv": "Cao Tường Nguyên",
+          "ign": "出生、衰老、疾",
+          "uid": "6851990370190449",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27012",
+          "mssv": "Nguyễn Gia Huy",
+          "ign": "embenairui..",
+          "uid": "715099841299569",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27005",
+          "mssv": "Nguyễn Tiến Đạt",
+          "ign": "〆sicola.",
+          "uid": "13721192150402161",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27025",
+          "mssv": "Trần Nhật Quỳnh",
+          "ign": "ℓêㅤㅤㅤк!ệт",
+          "uid": "498642347951217",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27020",
+          "mssv": "Võ Đệ Nhất",
+          "ign": "Ngủngày2tiếng",
+          "uid": "2505198992163953",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27003",
+          "mssv": "Trần Gia Bảo",
+          "ign": "蓝夜☾",
+          "uid": "688236163040369",
+          "col_t_yrsz4lv": "HTTT K50"
+        }
+      ]
+    },
+    {
+      "id": "t_5pz51ci",
+      "name": "Ngũ quỷ",
+      "tag": "NQ",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "25C27013",
+          "mssv": "Nguyễn Duy Khang",
+          "ign": "King•WhiteWolf",
+          "uid": "1433440033768561",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27017",
+          "mssv": "Lê Thị Kim Ngân",
+          "ign": "✎﹏𝑟𝑟𝑖𝑠𝑒𝑙𝑑𝑎⌒☆",
+          "uid": "10104190072587377",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27041",
+          "mssv": "Trương Thị Bảo Ngọc",
+          "ign": "NTN《MÊGAME",
+          "uid": "6272080798876785",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27037",
+          "mssv": "Ngô Thị Diệu Hiền",
+          "ign": "28th9❀",
+          "uid": "5795599811413105",
+          "col_t_yrsz4lv": "HTTT K50"
+        },
+        {
+          "role": "Thành viên",
+          "name": "25C27016",
+          "mssv": "Nguyễn Tấn Lộc",
+          "ign": "BịaBò-ÍtCức",
+          "uid": "2482622630790257",
+          "col_t_yrsz4lv": "HTTT K50"
+        }
+      ]
+    },
+    {
+      "id": "t_ecl2u8r",
+      "name": "The Warrior THUD B",
+      "tag": "TWT",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C13047",
+          "mssv": "Nguyễn Gia Huy",
+          "ign": "Jtr♡",
+          "uid": "4014285277955185",
+          "col_t_yrsz4lv": "THUD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13044",
+          "mssv": "Ngô Tiến Hơn",
+          "ign": "XabiTH",
+          "uid": "1348619731272817",
+          "col_t_yrsz4lv": "THUD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13048",
+          "mssv": "Võ Hoàng Khang",
+          "ign": "Độc•Tày•Tidi",
+          "uid": "10323129251726449",
+          "col_t_yrsz4lv": "THUD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13058",
+          "mssv": "Đoàn Huỳnh Tấn Phát",
+          "ign": "♬ɴᴏᴠᴀʀᴇxִ",
+          "uid": "5318963064276081",
+          "col_t_yrsz4lv": "THUD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13042",
+          "mssv": "Nguyễn Thành Đạt",
+          "ign": "Ma♡Kết☻✿",
+          "uid": "5262464380109937",
+          "col_t_yrsz4lv": "THUD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C13041",
+          "mssv": "Phạm Duy Bằng",
+          "ign": "chó_hồng_y",
+          "uid": "7352740338795633",
+          "col_t_yrsz4lv": "THUD B K51"
+        }
+      ]
+    },
+    {
+      "id": "t_xxzqile",
+      "name": "VLC",
+      "tag": "VLC",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C16060",
+          "mssv": "Nguyễn Đăng Khoa",
+          "ign": "NhớLầnEmỐm",
+          "uid": "5859243643438193",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16052",
+          "mssv": "Nguyễn Lê Huy Hoàng",
+          "ign": "tháng12koem",
+          "uid": "7505035852579953",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16077",
+          "mssv": "Trần Thành Thọ",
+          "ign": "RICINOBIITO",
+          "uid": "13684623859319921",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16091",
+          "mssv": "Đinh Trí Thiện",
+          "ign": "Iutrânú",
+          "uid": "6903805459629169",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16073",
+          "mssv": "Nguyễn Trí Tài",
+          "ign": "•ϯσյίϟ",
+          "uid": "5419710447682673",
+          "col_t_yrsz4lv": "KTXD B K51"
+        }
+      ]
+    },
+    {
+      "id": "t_yebv5hc",
+      "name": "Lót Đường",
+      "tag": "LĐ",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C16070",
+          "mssv": "Đỗ Bình Phú",
+          "ign": "ᴋᴊᴡ.ᴀɴ0suʏ",
+          "uid": "6343367726531697",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16069",
+          "mssv": "Nguyễn Phi Phi",
+          "ign": "✿Đế➻t̫h̫ín̫h̫ঔ",
+          "uid": "5405819785249905",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16078",
+          "mssv": "Nguyễn Phi Thuyền",
+          "ign": "Triệu Dii",
+          "uid": "5102302566641429",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16067",
+          "mssv": "Ngô Tấn Ngọc",
+          "ign": "vuasixgai",
+          "uid": "4613216252789873",
+          "col_t_yrsz4lv": "KTXD B K51"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16062",
+          "mssv": "Phạm Anh Kiệt",
+          "ign": "κίệταηɧ♡",
+          "uid": "11481339056686193",
+          "col_t_yrsz4lv": "KTXD B K51"
+        }
+      ]
+    },
+    {
+      "id": "t_jmx8ldg",
+      "name": "Ly Son Ngo",
+      "tag": "LSN",
+      "members": [
+        {
+          "role": "Đội trưởng",
+          "name": "26C16029",
+          "mssv": "Lê Hoàng Thịnh",
+          "ign": "lhth.tw",
+          "uid": "5332008020804721"
+        },
+        {
+          "role": "Thành viên",
+          "name": "21C16003",
+          "mssv": "Trần Nhật Bình",
+          "ign": "DEX•Benni",
+          "uid": "9896140783027313"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16039",
+          "mssv": "Nguyễn Đinh Minh Triệu",
+          "ign": "HPAxTriệuCby",
+          "uid": "190143101469809"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16026",
+          "mssv": "NguyễnVinhQuang",
+          "ign": "NiuNiu.NVQ",
+          "uid": "6595624242054257"
+        },
+        {
+          "role": "Thành viên",
+          "name": "26C16059",
+          "mssv": "Lê Duy Khải",
+          "ign": "SGP0921",
+          "uid": "17918818374648945"
+        }
+      ]
+    }
+  ],
+  "matches": [
+    [
+      "W-1-0",
+      {
+        "id": "W-1-0",
+        "section": "winners",
+        "round": 1,
+        "index": 0,
+        "label": "Nhánh thắng • Vòng 1 #1",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 0
+          },
+          {
+            "type": "seed",
+            "seedIndex": 15
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-0",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-0",
+          "slot": 0
+        }
+      }
+    ],
+    [
+      "W-1-1",
+      {
+        "id": "W-1-1",
+        "section": "winners",
+        "round": 1,
+        "index": 1,
+        "label": "Nhánh thắng • Vòng 1 #2",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 7
+          },
+          {
+            "type": "seed",
+            "seedIndex": 8
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-0",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-0",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-1-2",
+      {
+        "id": "W-1-2",
+        "section": "winners",
+        "round": 1,
+        "index": 2,
+        "label": "Nhánh thắng • Vòng 1 #3",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 3
+          },
+          {
+            "type": "seed",
+            "seedIndex": 12
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-1",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-1",
+          "slot": 0
+        }
+      }
+    ],
+    [
+      "W-1-3",
+      {
+        "id": "W-1-3",
+        "section": "winners",
+        "round": 1,
+        "index": 3,
+        "label": "Nhánh thắng • Vòng 1 #4",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 4
+          },
+          {
+            "type": "seed",
+            "seedIndex": 11
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-1",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-1",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-1-4",
+      {
+        "id": "W-1-4",
+        "section": "winners",
+        "round": 1,
+        "index": 4,
+        "label": "Nhánh thắng • Vòng 1 #5",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 1
+          },
+          {
+            "type": "seed",
+            "seedIndex": 14
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-2",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-2",
+          "slot": 0
+        }
+      }
+    ],
+    [
+      "W-1-5",
+      {
+        "id": "W-1-5",
+        "section": "winners",
+        "round": 1,
+        "index": 5,
+        "label": "Nhánh thắng • Vòng 1 #6",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 6
+          },
+          {
+            "type": "seed",
+            "seedIndex": 9
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-2",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-2",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-1-6",
+      {
+        "id": "W-1-6",
+        "section": "winners",
+        "round": 1,
+        "index": 6,
+        "label": "Nhánh thắng • Vòng 1 #7",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 2
+          },
+          {
+            "type": "seed",
+            "seedIndex": 13
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-3",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-3",
+          "slot": 0
+        }
+      }
+    ],
+    [
+      "W-1-7",
+      {
+        "id": "W-1-7",
+        "section": "winners",
+        "round": 1,
+        "index": 7,
+        "label": "Nhánh thắng • Vòng 1 #8",
+        "sources": [
+          {
+            "type": "seed",
+            "seedIndex": 5
+          },
+          {
+            "type": "seed",
+            "seedIndex": 10
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-2-3",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-1-3",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-2-0",
+      {
+        "id": "W-2-0",
+        "section": "winners",
+        "round": 2,
+        "index": 0,
+        "label": "Nhánh thắng • Vòng 2 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-1-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-1-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-3-0",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-2-3",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-2-1",
+      {
+        "id": "W-2-1",
+        "section": "winners",
+        "round": 2,
+        "index": 1,
+        "label": "Nhánh thắng • Vòng 2 #2",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-1-2"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-1-3"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-3-0",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-2-2",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-2-2",
+      {
+        "id": "W-2-2",
+        "section": "winners",
+        "round": 2,
+        "index": 2,
+        "label": "Nhánh thắng • Vòng 2 #3",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-1-4"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-1-5"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-3-1",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-2-1",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-2-3",
+      {
+        "id": "W-2-3",
+        "section": "winners",
+        "round": 2,
+        "index": 3,
+        "label": "Nhánh thắng • Vòng 2 #4",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-1-6"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-1-7"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-3-1",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-2-0",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-3-0",
+      {
+        "id": "W-3-0",
+        "section": "winners",
+        "round": 3,
+        "index": 0,
+        "label": "Nhánh thắng • Vòng 3 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-2-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-2-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-4-0",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-4-1",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-3-1",
+      {
+        "id": "W-3-1",
+        "section": "winners",
+        "round": 3,
+        "index": 1,
+        "label": "Nhánh thắng • Vòng 3 #2",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-2-2"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-2-3"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "W-4-0",
+          "slot": 1
+        },
+        "nextLoseTarget": {
+          "matchId": "L-4-0",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "W-4-0",
+      {
+        "id": "W-4-0",
+        "section": "winners",
+        "round": 4,
+        "index": 0,
+        "label": "Chung kết Nhánh thắng",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-3-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "W-3-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "GF-1-0",
+          "slot": 0
+        },
+        "nextLoseTarget": {
+          "matchId": "L-6-0",
+          "slot": 1
+        }
+      }
+    ],
+    [
+      "L-1-0",
+      {
+        "id": "L-1-0",
+        "section": "losers",
+        "round": 1,
+        "index": 0,
+        "label": "Nhánh thua • Vòng 1 #1",
+        "sources": [
+          {
+            "type": "loser",
+            "matchId": "W-1-0"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-1-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": 1,
+        "nextWinTarget": {
+          "matchId": "L-2-0",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-1-1",
+      {
+        "id": "L-1-1",
+        "section": "losers",
+        "round": 1,
+        "index": 1,
+        "label": "Nhánh thua • Vòng 1 #2",
+        "sources": [
+          {
+            "type": "loser",
+            "matchId": "W-1-2"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-1-3"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-2-1",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-1-2",
+      {
+        "id": "L-1-2",
+        "section": "losers",
+        "round": 1,
+        "index": 2,
+        "label": "Nhánh thua • Vòng 1 #3",
+        "sources": [
+          {
+            "type": "loser",
+            "matchId": "W-1-4"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-1-5"
+          }
+        ],
+        "slots": [
+          "BYE",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-2-2",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-1-3",
+      {
+        "id": "L-1-3",
+        "section": "losers",
+        "round": 1,
+        "index": 3,
+        "label": "Nhánh thua • Vòng 1 #4",
+        "sources": [
+          {
+            "type": "loser",
+            "matchId": "W-1-6"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-1-7"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-2-3",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-2-0",
+      {
+        "id": "L-2-0",
+        "section": "losers",
+        "round": 2,
+        "index": 0,
+        "label": "Nhánh thua • Vòng 2 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-1-0"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-2-3"
+          }
+        ],
+        "slots": [
+          "t_a5g2949",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-3-0",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-2-1",
+      {
+        "id": "L-2-1",
+        "section": "losers",
+        "round": 2,
+        "index": 1,
+        "label": "Nhánh thua • Vòng 2 #2",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-1-1"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-2-2"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-3-0",
+          "slot": 1
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-2-2",
+      {
+        "id": "L-2-2",
+        "section": "losers",
+        "round": 2,
+        "index": 2,
+        "label": "Nhánh thua • Vòng 2 #3",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-1-2"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-2-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-3-1",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-2-3",
+      {
+        "id": "L-2-3",
+        "section": "losers",
+        "round": 2,
+        "index": 3,
+        "label": "Nhánh thua • Vòng 2 #4",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-1-3"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-2-0"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-3-1",
+          "slot": 1
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-3-0",
+      {
+        "id": "L-3-0",
+        "section": "losers",
+        "round": 3,
+        "index": 0,
+        "label": "Nhánh thua • Vòng 3 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-2-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "L-2-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-4-0",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-3-1",
+      {
+        "id": "L-3-1",
+        "section": "losers",
+        "round": 3,
+        "index": 1,
+        "label": "Nhánh thua • Vòng 3 #2",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-2-2"
+          },
+          {
+            "type": "winner",
+            "matchId": "L-2-3"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-4-1",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-4-0",
+      {
+        "id": "L-4-0",
+        "section": "losers",
+        "round": 4,
+        "index": 0,
+        "label": "Nhánh thua • Vòng 4 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-3-0"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-3-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-5-0",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-4-1",
+      {
+        "id": "L-4-1",
+        "section": "losers",
+        "round": 4,
+        "index": 1,
+        "label": "Nhánh thua • Vòng 4 #2",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-3-1"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-3-0"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-5-0",
+          "slot": 1
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-5-0",
+      {
+        "id": "L-5-0",
+        "section": "losers",
+        "round": 5,
+        "index": 0,
+        "label": "Nhánh thua • Vòng 5 #1",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-4-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "L-4-1"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "L-6-0",
+          "slot": 0
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "L-6-0",
+      {
+        "id": "L-6-0",
+        "section": "losers",
+        "round": 6,
+        "index": 0,
+        "label": "Chung kết Nhánh thua",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "L-5-0"
+          },
+          {
+            "type": "loser",
+            "matchId": "W-4-0"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": {
+          "matchId": "GF-1-0",
+          "slot": 1
+        },
+        "nextLoseTarget": null
+      }
+    ],
+    [
+      "GF-1-0",
+      {
+        "id": "GF-1-0",
+        "section": "grand",
+        "round": 1,
+        "index": 0,
+        "label": "Chung Kết Tổng (Grand Final)",
+        "sources": [
+          {
+            "type": "winner",
+            "matchId": "W-4-0"
+          },
+          {
+            "type": "winner",
+            "matchId": "L-6-0"
+          }
+        ],
+        "slots": [
+          "",
+          ""
+        ],
+        "scores": [
+          "",
+          ""
+        ],
+        "winnerSlot": null,
+        "nextWinTarget": null,
+        "nextLoseTarget": null
+      }
+    ]
+  ]
+}
